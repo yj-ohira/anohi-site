@@ -143,6 +143,43 @@ footer a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* Responsive refinements */
+@media (max-width: 620px) {
+  html,body{width:100%;overflow-x:clip}
+  .wrap{width:calc(100% - 32px);max-width:100%}
+  .nav{gap:10px}.brand{font-size:1.4rem}.nav-cta{min-height:44px;padding:10px 14px}
+  .hero-grid{gap:24px}.hero{padding:34px 0 46px}
+  h1{font-size:clamp(2.35rem,11.5vw,3.5rem);overflow-wrap:anywhere}
+  .lead{font-size:1rem;line-height:1.75}
+  .hero-actions{gap:14px}.hero-actions .button{min-height:48px}
+  .hero-art{height:clamp(290px,88vw,370px);min-width:0}
+  .bubble{max-width:46%;font-size:.72rem;line-height:1.4}
+  .b1{left:4%;top:8%}.b2{right:3%;top:31%}.b3{left:5%;bottom:9%}
+  .check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check-card{min-width:0;padding:17px 14px}.check-card p{overflow-wrap:anywhere}
+  .deliver{grid-template-columns:minmax(0,1fr);padding:23px 17px}
+  .report-preview{min-width:0;padding:16px;transform:none}
+  .issue{grid-template-columns:64px minmax(0,1fr);gap:9px;overflow-wrap:anywhere}
+  .price-grid,.retainer-grid{grid-template-columns:minmax(0,1fr)}
+  .price-card{padding:23px 20px}.price-card .button{min-height:48px}
+  .retainer{min-width:0}.about-grid{gap:22px}.about-card{padding:22px}
+  .boundary{padding:20px}.contact-box{padding:34px 17px}
+  .email{overflow-wrap:anywhere}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+  #anohi-mascot{right:10px;bottom:10px}
+}
+@media (max-width:390px) {
+  .wrap{width:calc(100% - 28px)}
+  .nav{height:62px}.brand{font-size:1.3rem}
+  h1{font-size:clamp(2.2rem,11vw,2.8rem)}
+  .hero-art{height:290px;border-radius:24px}
+  .bubble{font-size:.66rem;padding:8px 9px}
+  .check-grid{gap:8px}.check-card{padding:15px 11px}
+  .check-card h3{font-size:1rem}.check-card p{font-size:.84rem}
+  .price{font-size:2.4rem}
+}
+
 </style>
 </head>
 <body>
@@ -374,6 +411,16 @@ footer a{text-decoration:none}
 })();
 </script>
 <style>
+
+#anohi-mascot .body{transform-origin:center;will-change:transform;touch-action:pan-y;overflow:visible}
+#anohi-mascot .cheek{touch-action:none;cursor:grab;z-index:2;min-width:20px;min-height:18px}
+#anohi-mascot .cheek:active{cursor:grabbing}
+#anohi-mascot .body.idle-breathe{animation:anohi-breathe 3.8s ease-in-out infinite}
+#anohi-mascot .body.blink .eye{transform:scaleY(.12)}
+#anohi-mascot .eye{transform-origin:center;transition:transform .09s ease}
+@keyframes anohi-breathe{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:620px){#anohi-mascot .body{width:84px;height:84px}#anohi-mascot .eye{top:32px}#anohi-mascot .eye.l{left:22px}#anohi-mascot .eye.r{right:22px}#anohi-mascot .cheek{top:46px}#anohi-mascot .mouth{top:48px}}
+@media(prefers-reduced-motion:reduce){#anohi-mascot .body{animation:none!important;transition:none!important}}
 #anohi-mascot{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:bottom right}
 #anohi-mascot .bubble-cta{background:#343044;color:#fff;font-weight:800;font-size:.82rem;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 24px rgba(52,48,68,.25);text-decoration:none;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .3s,transform .3s;max-width:220px;text-align:center}
 #anohi-mascot.show-cta .bubble-cta{opacity:1;transform:none;pointer-events:auto}
@@ -401,26 +448,56 @@ footer a{text-decoration:none}
 </div>
 <script>
 (function(){
- var m=document.getElementById('anohi-mascot'),pupils=m.querySelectorAll('.pupil');
- function onScroll(){
-  var y=window.scrollY||0;
-  var s=y<80?1:Math.max(.58,1-(y-80)/900);
-  m.style.transform='scale('+s+')';
-  if(y>350)m.classList.add('show-cta');
- }
- window.addEventListener('scroll',onScroll,{passive:true});onScroll();
- function look(x,y){
-  var r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  var dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1;
-  var px=Math.max(-3.5,Math.min(3.5,dx/d*3.5)),py=Math.max(-3,Math.min(3,dy/d*3));
-  pupils.forEach(function(p){p.style.transform='translate('+px+'px,'+py+'px)'});
- }
- window.addEventListener('pointermove',function(e){look(e.clientX,e.clientY)},{passive:true});
- window.addEventListener('touchmove',function(e){if(e.touches[0])look(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
- m.querySelector('.body').addEventListener('click',function(){
-  m.classList.toggle('show-cta');
- });
- setTimeout(function(){m.classList.add('show-cta')},6000);
+  var root=document.getElementById('anohi-mascot');
+  if(!root)return;
+  var body=root.querySelector('.body'), pupils=root.querySelectorAll('.pupil');
+  var cheeks=root.querySelectorAll('.cheek'), reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drag=null, pos=0, velocity=0, frame=0, last=0, blinkTimer=0;
+  function setFace(x,y){
+    var r=body.getBoundingClientRect(), dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);
+    var d=Math.hypot(dx,dy)||1, px=Math.max(-3.5,Math.min(3.5,dx/d*3.5)),py=Math.max(-3,Math.min(3,dy/d*3));
+    pupils.forEach(function(p){p.style.transform='translate('+px+'px,'+py+'px)'});
+  }
+  function spring(t){
+    if(!last)last=t;
+    var dt=Math.min((t-last)/1000,.032);last=t;
+    var force=-190*pos-22*velocity;velocity+=force*dt;pos+=velocity*dt;
+    body.style.transform='translateX('+pos.toFixed(2)+'px) scale('+(1+Math.min(.12,Math.abs(velocity)/900))+','+(1-Math.min(.1,Math.abs(velocity)/1100))+')';
+    if(Math.abs(pos)<.12&&Math.abs(velocity)<1){pos=0;velocity=0;body.style.transform='';frame=0;last=0;return}
+    frame=requestAnimationFrame(spring);
+  }
+  function release(){
+    if(!drag)return;
+    drag=null;
+    if(!reduced&&!frame){last=0;frame=requestAnimationFrame(spring)}
+  }
+  cheeks.forEach(function(cheek){
+    cheek.addEventListener('pointerdown',function(e){
+      if(reduced)return;
+      e.preventDefault();drag={id:e.pointerId,start:e.clientX,origin:pos};
+      body.setPointerCapture&&body.setPointerCapture(e.pointerId);
+      body.classList.add('is-stretched');
+    });
+  });
+  body.addEventListener('pointermove',function(e){
+    if(drag&&e.pointerId===drag.id){
+      pos=Math.max(-64,Math.min(64,drag.origin+(e.clientX-drag.start)));
+      body.style.transform='translateX('+pos+'px) scaleX('+(1+Math.min(.32,Math.abs(pos)/190))+')';
+    } else if(!reduced){setFace(e.clientX,e.clientY)}
+  });
+  body.addEventListener('pointerup',function(){body.classList.remove('is-stretched');release()});
+  body.addEventListener('pointercancel',function(){body.classList.remove('is-stretched');release()});
+  body.addEventListener('lostpointercapture',function(){body.classList.remove('is-stretched');release()});
+  body.addEventListener('click',function(){root.classList.toggle('show-cta')});
+  window.addEventListener('pointermove',function(e){if(!drag&&!reduced)setFace(e.clientX,e.clientY)},{passive:true});
+  function onScroll(){var y=window.scrollY||0,s=y<80?1:Math.max(.72,1-(y-80)/1500);root.style.transform='scale('+s+')';if(y>350)root.classList.add('show-cta')}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(!reduced){
+    body.classList.add('idle-breathe');
+    function blink(){body.classList.add('blink');setTimeout(function(){body.classList.remove('blink')},140);blinkTimer=setTimeout(blink,2800+Math.random()*3200)}
+    blinkTimer=setTimeout(blink,1800);
+  }
+  setTimeout(function(){root.classList.add('show-cta')},6500);
 })();
 </script>
 </body>
