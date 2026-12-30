@@ -319,7 +319,7 @@ footer a{text-decoration:none}
  window.addEventListener('pointermove',e=>{if(!drag&&!reduced)faceAt(e.clientX,e.clientY)},{passive:true});
  // Blink and a gentle breathing motion.
  if(!reduced){
-  body.style.animation='mascotBreath 3.8s ease-in-out infinite';
+  /* breathing is applied to the mascot wrapper so it never overrides drag physics */
   const blink=()=>{
    eyes.forEach(p=>p.setAttribute('ry','1'));
    setTimeout(()=>eyes.forEach(p=>p.setAttribute('ry','6.5')),125);
@@ -339,7 +339,7 @@ footer a{text-decoration:none}
 })();
 </script>
 <style>
-@keyframes mascotBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}\n@media(prefers-reduced-motion:no-preference){.mascot-wrap{animation:mascotFloat 3.8s ease-in-out infinite}}
 @media(prefers-reduced-motion:reduce){#hero-mascot .body-shape{animation:none!important}}
 </style>
 </body>
